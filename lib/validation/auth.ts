@@ -59,7 +59,7 @@ const accountSchema = z.object({
     .min(6, "Use at least 6 characters")
     .regex(/[A-Z]/, "Add at least one uppercase letter")
     .regex(/[a-z]/, "Add at least one lowercase letter"),
-  photo: imageFile,
+  photo: imageFile.refine((file) => file, "Add a profile photo"),
 })
 
 export const registerSchema = z.discriminatedUnion("accountType", [

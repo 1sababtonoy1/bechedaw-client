@@ -233,7 +233,7 @@ export function RegisterForm({
             render={({ field: { value, onChange } }) => (
               <FormField
                 id="photo"
-                label="Profile photo (optional)"
+                label="Profile photo"
                 hint="JPG, PNG or WebP, up to 4 MB."
                 error={errors.photo?.message}
               >
