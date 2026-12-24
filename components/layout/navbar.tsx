@@ -9,6 +9,7 @@ import { AccountMenu } from "@/components/layout/account-menu"
 import { MobileMenu } from "@/components/layout/mobile-menu"
 import { isCurrent, navLinks } from "@/components/layout/nav-links"
 import { SearchForm } from "@/components/layout/search-form"
+import { NotificationBell } from "@/components/layout/notification-bell"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 
 export function Navbar() {
@@ -22,6 +23,7 @@ export function Navbar() {
           <SearchForm className="hidden flex-1 md:block" />
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <ThemeToggle />
+            <NotificationBell />
             <AccountMenu />
             <MobileMenu />
           </div>
