@@ -5,12 +5,7 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { auth } from "@/lib/auth"
-import {
-  canOpen,
-  dashboardPath,
-  isApprovedSeller,
-  type Area,
-} from "@/lib/roles"
+import { canOpen, isApprovedSeller, type Area } from "@/lib/roles"
 
 // Reads the session from the database, once per request.
 export const getSession = cache(async () =>
@@ -25,8 +20,16 @@ export async function requireArea(area: Area, path: string) {
 
   const { user } = session
   if (!canOpen(area, user)) {
-    // An approved seller has the same pages in the seller dashboard.
-    if (area === "user" && user.role === "seller") redirect(dashboardPath(user))
+    // An approved seller has the same pages in the seller dashboard. Links in
+    // notifications may still point to the buyer's address.
+    if (area === "user" && user.role === "seller") {
+      redirect(
+        path
+          .replace("/dashboard/user", "/dashboard/seller")
+          .replace("/orders", "/purchases")
+          .replace("/become-seller", "")
+      )
+    }
     redirect("/unauthorized")
   }
   return user
