@@ -18,7 +18,7 @@ export function Testimonials() {
       description="Reviews from delivered orders."
       className="pt-0 sm:pt-0"
     >
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {data.slice(0, 3).map((review) => (
           <li key={review._id}>
             <figure className="flex h-full flex-col gap-4 rounded-xl border p-6">

@@ -21,7 +21,7 @@ export function Navbar() {
         <div className="flex h-16 items-center gap-3 md:gap-6 lg:gap-8">
           <Logo />
           <SearchForm className="hidden flex-1 md:block" />
-          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <div className="ml-auto flex items-center min-[400px]:gap-1 sm:gap-2">
             <ThemeToggle />
             <NotificationBell />
             <AccountMenu />

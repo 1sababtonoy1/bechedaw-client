@@ -87,7 +87,7 @@ export function ListingCardSkeleton() {
   )
 }
 
-const grid = "grid gap-5 min-[480px]:grid-cols-2 md:grid-cols-3"
+const grid = "grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:grid-cols-3"
 
 export function ListingGrid({
   listings,

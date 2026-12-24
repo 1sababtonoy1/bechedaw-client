@@ -27,7 +27,7 @@ export function Logo({ className }: { className?: string }) {
       )}
     >
       <LogoMark className="text-primary in-[.on-ink]:text-tag" />
-      <span className="translate-y-0.5 text-2xl leading-none font-extrabold tracking-tight font-stretch-115%">
+      <span className="translate-y-0.5 text-2xl leading-none font-extrabold tracking-tight font-stretch-115% max-[350px]:sr-only">
         Bechedaw
       </span>
     </Link>

@@ -7,7 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 export function Toolbar({ children }: { children: React.ReactNode }) {
-  return <div className="mb-4 flex flex-wrap items-end gap-3">{children}</div>
+  return (
+    <div className="mb-4 grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap">
+      {children}
+    </div>
+  )
 }
 
 export function SearchField({
@@ -24,7 +28,7 @@ export function SearchField({
       role="search"
       // Starts again when the filter is cleared from outside.
       key={value}
-      className="relative w-full sm:w-72"
+      className="relative col-span-2 w-full sm:w-72"
       onSubmit={(event) => {
         event.preventDefault()
         const search = new FormData(event.currentTarget).get("search")
@@ -68,7 +72,7 @@ export function FilterSelect({
   return (
     <NativeSelect
       aria-label={label}
-      className="w-full min-[420px]:w-auto min-[420px]:min-w-40"
+      className="w-full sm:w-auto sm:min-w-40"
       value={value ?? ""}
       onChange={(event) => onChange(event.target.value)}
     >

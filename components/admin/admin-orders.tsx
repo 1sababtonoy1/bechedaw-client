@@ -143,14 +143,17 @@ export function AdminOrdersTable({
             onChange={(refund) => set({ refund })}
           />
           {(["from", "to"] as const).map((name) => (
-            <div key={name} className="flex items-center gap-2">
+            <div
+              key={name}
+              className="grid gap-1 sm:flex sm:items-center sm:gap-2"
+            >
               <Label htmlFor={`date-${name}`}>
                 {name === "from" ? "From" : "To"}
               </Label>
               <Input
                 id={`date-${name}`}
                 type="date"
-                className="w-40"
+                className="w-full sm:w-40"
                 value={values[name] ?? ""}
                 min={name === "to" ? values.from : undefined}
                 max={name === "from" ? values.to : undefined}

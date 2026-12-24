@@ -54,7 +54,7 @@ function ShippingForm({
     <form
       noValidate
       onSubmit={handleSubmit((values) => mutate(values))}
-      className="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12"
+      className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12"
     >
       <FieldGroup>
         <h2 className="text-2xl font-extrabold">Where should it go?</h2>
