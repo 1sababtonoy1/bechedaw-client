@@ -1,0 +1,13 @@
+import { AdminListingsTable } from "@/components/admin/listings-table"
+import { PageTitle } from "@/components/dashboard/page-title"
+import { requireArea } from "@/lib/session"
+
+export default async function Page() {
+  await requireArea("admin", "/dashboard/admin/listings")
+  return (
+    <>
+      <PageTitle title="Listings" />
+      <AdminListingsTable />
+    </>
+  )
+}
