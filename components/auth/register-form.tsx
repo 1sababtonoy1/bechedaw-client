@@ -24,8 +24,8 @@ import { FormField } from "@/components/shared/form-field"
 import { SubmitButton } from "@/components/shared/submit-button"
 import { FieldError, FieldGroup, FieldSeparator } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { clearToken, errorMessage, uploadImage } from "@/lib/api"
-import { authClient, signUp } from "@/lib/auth-client"
+import { api, clearToken, errorMessage, uploadImage } from "@/lib/api"
+import { signUp, useSession } from "@/lib/auth-client"
 import { sendApplication } from "@/lib/seller-application"
 import {
   registerSchema,
@@ -62,6 +62,7 @@ export function RegisterForm({
   defaultType: "buy" | "sell"
 }) {
   const router = useRouter()
+  const { refetch: refetchSession } = useSession()
   const form = useForm<RegisterValues>({
     resolver: zodResolver(
       registerSchema
@@ -110,8 +111,9 @@ export function RegisterForm({
     // from the dashboard, so it must not look like a failed registration.
     if (values.photo) {
       try {
-        const image = await uploadImage(values.photo)
-        await authClient.updateUser({ image })
+        const profileImage = await uploadImage(values.photo)
+        await api("/users/me", { method: "PATCH", body: { profileImage } })
+        await refetchSession()
       } catch {
         toast.warning(
           "Your photo could not be uploaded. Add it later in profile settings."

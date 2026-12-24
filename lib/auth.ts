@@ -22,19 +22,10 @@ function assertPasswordRule(password: unknown) {
   }
 }
 
-function assertProfile(name: unknown, image: unknown) {
-  if (name !== undefined) {
-    const length = typeof name === "string" ? name.trim().length : 0
-    if (length < 2 || length > 60) {
-      throw badRequest("Name must be between 2 and 60 characters")
-    }
-  }
-  if (image) {
-    const isHttps =
-      typeof image === "string" &&
-      URL.canParse(image) &&
-      new URL(image).protocol === "https:"
-    if (!isHttps) throw badRequest("Profile image must be an https link")
+function assertName(name: unknown) {
+  const length = typeof name === "string" ? name.trim().length : 0
+  if (length < 2 || length > 60) {
+    throw badRequest("Name must be between 2 and 60 characters")
   }
 }
 
@@ -62,21 +53,39 @@ export const auth = betterAuth({
       isSuspended: { type: "boolean", input: false, defaultValue: false },
     },
   },
+  // The app does not offer these. Left open, anyone who logs in with a public
+  // demo account could change its password or take it over. Profiles are
+  // edited through the Express API, which checks every field.
+  disabledPaths: [
+    "/update-user",
+    "/update-session",
+    "/change-password",
+    "/change-email",
+    "/verify-password",
+    "/request-password-reset",
+    "/reset-password",
+    "/delete-user",
+    "/delete-user/callback",
+    "/send-verification-email",
+    "/link-social",
+    "/unlink-account",
+    "/get-access-token",
+    "/refresh-token",
+  ],
+  // Counts in the database, because serverless instances share no memory.
+  // BetterAuth turns the limits on in production only.
+  rateLimit: { storage: "database" },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path === "/sign-up/email") {
-        assertProfile(ctx.body?.name ?? "", ctx.body?.image)
-        assertPasswordRule(ctx.body?.password)
-        const accountType = ctx.body?.accountType
-        if (accountType !== "buy" && accountType !== "sell") {
-          throw badRequest("Choose whether you want to buy or sell")
-        }
+      if (ctx.path !== "/sign-up/email") return
+      assertName(ctx.body?.name)
+      assertPasswordRule(ctx.body?.password)
+      if (ctx.body?.image) {
+        throw badRequest("Add a profile photo after registration")
       }
-      if (ctx.path === "/update-user") {
-        assertProfile(ctx.body?.name, ctx.body?.image)
-      }
-      if (ctx.path === "/change-password" || ctx.path === "/reset-password") {
-        assertPasswordRule(ctx.body?.newPassword)
+      const accountType = ctx.body?.accountType
+      if (accountType !== "buy" && accountType !== "sell") {
+        throw badRequest("Choose whether you want to buy or sell")
       }
     }),
   },
