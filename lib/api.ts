@@ -134,6 +134,18 @@ export async function api<T, M = undefined>(
   return result
 }
 
+// For files that only this account may open, such as identity documents.
+export async function apiFile(path: string) {
+  const response = await send(path, {}).catch(() => null)
+  if (!response?.ok) {
+    throw new ApiError(
+      "The file could not be opened. Please try again.",
+      response?.status ?? 0
+    )
+  }
+  return response.blob()
+}
+
 export const errorMessage = (error: unknown) =>
   error instanceof Error
     ? error.message
