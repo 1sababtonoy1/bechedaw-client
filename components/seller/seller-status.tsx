@@ -65,7 +65,8 @@ function ApplicationForm({
   )
 }
 
-// What sellers see until an admin approves them.
+// The seller application of the current user: its status, or the form to send
+// one. Used by new sellers and by buyers who want to sell.
 export function SellerStatus() {
   const { data, error, isPending, refetch } = useQuery({
     queryKey: applicationKey,
@@ -84,9 +85,9 @@ export function SellerStatus() {
   if (error) {
     return (
       <div className="space-y-4">
-        <h1 className="text-3xl font-extrabold">
+        <h2 className="text-3xl font-extrabold">
           Your application could not be loaded
-        </h1>
+        </h2>
         <p className="text-muted-foreground">{errorMessage(error)}</p>
         <Button onClick={() => refetch()}>Try again</Button>
       </div>
@@ -97,9 +98,9 @@ export function SellerStatus() {
     return (
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="text-3xl font-extrabold font-stretch-115%">
+          <h2 className="text-3xl font-extrabold font-stretch-115%">
             Your application is under review
-          </h1>
+          </h2>
           <p className="max-w-prose text-lg text-muted-foreground">
             An admin is checking your details. Once you are approved, this page
             becomes your seller dashboard. You can shop in the meantime.
@@ -133,11 +134,11 @@ export function SellerStatus() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold font-stretch-115%">
+        <h2 className="text-3xl font-extrabold font-stretch-115%">
           {data
             ? "Your application was not approved"
-            : "Finish your seller application"}
-        </h1>
+            : "Send your seller application"}
+        </h2>
         {data?.rejectionReason && (
           <p className="flex max-w-xl items-start gap-2 rounded-lg bg-destructive/10 p-3 text-destructive">
             <FileWarningIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
