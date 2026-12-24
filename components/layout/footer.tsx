@@ -8,6 +8,7 @@ import {
   XLogo,
 } from "@/components/brand/social-icons"
 import { NewsletterForm } from "@/components/layout/newsletter-form"
+import { contactEmail, contactPlace } from "@/lib/site"
 
 const groups = [
   {
@@ -93,13 +94,13 @@ export function Footer() {
           <address className="space-y-2 text-ink-muted not-italic">
             <p className="flex items-center gap-2">
               <MailIcon aria-hidden className="size-4" />
-              <a href="mailto:hello@bechedaw.example" className={linkStyle}>
-                hello@bechedaw.example
+              <a href={`mailto:${contactEmail}`} className={linkStyle}>
+                {contactEmail}
               </a>
             </p>
             <p className="flex items-center gap-2">
               <MapPinIcon aria-hidden className="size-4" />
-              Dhaka, Bangladesh
+              {contactPlace}
             </p>
           </address>
         </div>
