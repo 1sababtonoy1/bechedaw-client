@@ -1,0 +1,40 @@
+import "server-only"
+
+import { cache } from "react"
+import { headers } from "next/headers"
+import { redirect } from "next/navigation"
+
+import { auth } from "@/lib/auth"
+import {
+  canOpen,
+  dashboardPath,
+  isApprovedSeller,
+  type Area,
+} from "@/lib/roles"
+
+// Reads the session from the database, once per request.
+export const getSession = cache(async () =>
+  auth.api.getSession({ headers: await headers() })
+)
+
+// Call this at the top of every dashboard page. Layouts do not run again on
+// client navigation, so a check there would not be enough.
+export async function requireArea(area: Area, path: string) {
+  const session = await getSession()
+  if (!session) redirect(`/login?next=${encodeURIComponent(path)}`)
+
+  const { user } = session
+  if (!canOpen(area, user)) {
+    // An approved seller has the same pages in the seller dashboard.
+    if (area === "user" && user.role === "seller") redirect(dashboardPath(user))
+    redirect("/unauthorized")
+  }
+  return user
+}
+
+// For every seller page except the status page itself.
+export async function requireApprovedSeller(path: string) {
+  const user = await requireArea("seller", path)
+  if (!isApprovedSeller(user)) redirect("/dashboard/seller")
+  return user
+}
