@@ -7,8 +7,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter"
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URI as string)
 const db = client.db("bechedawdb")
 
-const badRequest = (message: string) =>
-  new APIError("BAD_REQUEST", { message })
+const badRequest = (message: string) => new APIError("BAD_REQUEST", { message })
 
 function assertPasswordRule(password: unknown) {
   if (
@@ -112,7 +111,8 @@ export const auth = betterAuth({
             )
           if (user?.isBanned) {
             throw new APIError("FORBIDDEN", {
-              message: "This account has been banned. Contact support for help.",
+              message:
+                "This account has been banned. Contact support for help.",
             })
           }
         },
