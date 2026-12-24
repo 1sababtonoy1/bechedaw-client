@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useSession } from "@/lib/auth-client"
+import { initials } from "@/lib/format"
 import { accountLinks } from "@/lib/roles"
 import { cn } from "@/lib/utils"
 
@@ -46,7 +47,8 @@ export function AccountMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="Open account menu"
+        // Starts with the visible initials, so voice control can find it.
+        aria-label={`${initials(user.name)}, account menu`}
         className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <UserAvatar name={user.name} image={user.image} size="lg" />

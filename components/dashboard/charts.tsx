@@ -42,7 +42,8 @@ function configFor(series: Series[]): ChartConfig {
   )
 }
 
-// The same numbers for people who cannot see the chart.
+// The same numbers for people who cannot see the chart. The drawing itself is
+// hidden from assistive technology, so its keyboard layer is switched off.
 function DataTableForReaders({
   caption,
   data,
@@ -171,7 +172,12 @@ export function MonthlyBars(props: MonthlyChartProps) {
         config={configFor(series)}
         className={cn("aspect-auto h-56 w-full", className)}
       >
-        <BarChart data={data} margin={{ top: 8, right: 0, left: 0 }} barGap={2}>
+        <BarChart
+          accessibilityLayer={false}
+          data={data}
+          margin={{ top: 8, right: 0, left: 0 }}
+          barGap={2}
+        >
           {parts.grid}
           {parts.x}
           {parts.y}
@@ -209,7 +215,11 @@ export function MonthlyLines(props: MonthlyChartProps) {
         config={configFor(series)}
         className={cn("aspect-auto h-56 w-full", className)}
       >
-        <LineChart data={data} margin={{ top: 8, right: 8, left: 0 }}>
+        <LineChart
+          accessibilityLayer={false}
+          data={data}
+          margin={{ top: 8, right: 8, left: 0 }}
+        >
           {parts.grid}
           {parts.x}
           {parts.y}

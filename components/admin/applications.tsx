@@ -215,6 +215,7 @@ export function Applications() {
         />
       ) : data.data.length ? (
         <div className="space-y-5">
+          <h2 className="sr-only">Applications</h2>
           <ul className="grid items-start gap-4 xl:grid-cols-2">
             {data.data.map((application) => (
               <li key={application._id}>

@@ -104,6 +104,7 @@ export function ListingBrowser({ categoryId }: { categoryId?: string }) {
       </aside>
 
       <div className="min-w-0 space-y-5">
+        <h2 className="sr-only">Results</h2>
         <div className="flex flex-wrap items-center gap-3">
           <p aria-live="polite" className="mr-auto text-muted-foreground">
             {data && (total === 1 ? "1 item" : `${total} items`)}
