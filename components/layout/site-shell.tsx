@@ -1,3 +1,4 @@
+import { Assistant } from "@/components/assistant/assistant"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
 
@@ -15,6 +16,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <Assistant />
     </div>
   )
 }
