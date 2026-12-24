@@ -21,9 +21,7 @@ export function Rating({
           aria-hidden
           className={cn(
             "size-4",
-            star <= Math.round(value)
-              ? "fill-primary text-primary"
-              : "text-input"
+            star <= Math.round(value) ? "fill-brand text-brand" : "text-input"
           )}
         />
       ))}

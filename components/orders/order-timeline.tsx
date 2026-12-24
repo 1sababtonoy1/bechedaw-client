@@ -50,7 +50,7 @@ export function OrderTimeline({ order }: { order: Order }) {
             className={cn(
               "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border-2",
               at
-                ? "border-primary bg-primary text-primary-foreground"
+                ? "border-brand bg-primary text-primary-foreground"
                 : "border-input"
             )}
           >

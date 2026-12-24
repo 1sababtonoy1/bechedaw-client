@@ -149,7 +149,7 @@ export function AdminListingsTable({ sellerId }: { sellerId?: string }) {
             <span className="inline-flex items-center gap-1 text-xs font-medium">
               <StarIcon
                 aria-hidden
-                className="size-3.5 fill-primary text-primary"
+                className="size-3.5 fill-brand text-brand"
               />
               Featured
             </span>

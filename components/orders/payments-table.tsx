@@ -89,7 +89,7 @@ export function PaymentsTable({
       cell: ({ orderId }) => (
         <Link
           href={`${orderBase}/${orderId}`}
-          className="font-medium text-primary underline-offset-4 hover:underline"
+          className="font-medium text-brand underline-offset-4 hover:underline"
         >
           #{shortId(orderId)}
         </Link>

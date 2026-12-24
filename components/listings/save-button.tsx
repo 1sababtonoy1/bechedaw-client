@@ -38,7 +38,7 @@ export function SaveButton({
         transition={{ type: "spring", stiffness: 500, damping: 12 }}
       >
         <HeartIcon
-          className={cn("size-5", isSaved && "fill-primary text-primary")}
+          className={cn("size-5", isSaved && "fill-brand text-brand")}
         />
       </motion.span>
       {withLabel && (isSaved ? "Saved" : "Save for later")}

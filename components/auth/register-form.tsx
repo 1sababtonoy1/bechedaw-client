@@ -181,7 +181,7 @@ export function RegisterForm({
                   {accountType === value && (
                     <motion.span
                       layoutId="account-type"
-                      className="absolute inset-0 rounded-lg border-2 border-primary bg-background"
+                      className="absolute inset-0 rounded-lg border-2 border-brand bg-background"
                       transition={{
                         type: "spring",
                         stiffness: 500,
@@ -293,7 +293,7 @@ export function RegisterForm({
             Already have an account?{" "}
             <Link
               href={loginHref}
-              className="font-semibold text-primary underline-offset-4 hover:underline"
+              className="font-semibold text-brand underline-offset-4 hover:underline"
             >
               Log in
             </Link>

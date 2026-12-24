@@ -9,6 +9,7 @@
     var(--font-anek-latin), var(--font-anek-bangla), ui-sans-serif, sans-serif;
   --font-heading: var(--font-sans);
   --color-hero: var(--hero);
+  --color-brand: var(--brand);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
@@ -58,48 +59,51 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1e1a5f;
+  --foreground: #33101f;
   --card: #ffffff;
-  --card-foreground: #1e1a5f;
+  --card-foreground: #33101f;
   --popover: #ffffff;
-  --popover-foreground: #1e1a5f;
-  --primary: #d1006b;
+  --popover-foreground: #33101f;
+  --primary: #660033;
   --primary-foreground: #ffffff;
-  --secondary: #e4e6f8;
-  --secondary-foreground: #1e1a5f;
-  --muted: #eef0fa;
-  --muted-foreground: #5a5786;
-  --accent: #eef0fa;
-  --accent-foreground: #1e1a5f;
+  --secondary: #f1e1e9;
+  --secondary-foreground: #4a0526;
+  --muted: #f7eff3;
+  --muted-foreground: #6e4d5b;
+  --accent: #f7eff3;
+  --accent-foreground: #33101f;
   --destructive: #b3261e;
-  --border: #d9dcf0;
-  --input: #8487b4;
-  --ring: #4b44c8;
+  --border: #ead9e1;
+  --input: #9a7485;
+  --ring: #a3466f;
   --hero: #660033;
-  --ink: #1e1a5f;
+  --ink: #4a0025;
   --ink-foreground: #ffffff;
-  --ink-muted: #c3c0ee;
+  --ink-muted: #dcbccb;
   --tag: #ffb703;
-  --tag-foreground: #1e1a5f;
+  --tag-foreground: #33101f;
   --success: #0b7a53;
   --success-soft: #e3f4ec;
-  --chart-1: #d1006b;
-  --chart-2: #4b44c8;
+  --chart-1: #9b1b55;
+  --chart-2: #3f7fc9;
   --chart-3: #e09a00;
   --chart-4: #0b7a53;
-  --chart-5: #8487b4;
+  --chart-5: #9a7485;
   --radius: 0.625rem;
-  --sidebar: #1e1a5f;
+  --sidebar: #4a0025;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffb703;
-  --sidebar-primary-foreground: #1e1a5f;
-  --sidebar-accent: #322d80;
+  --sidebar-primary-foreground: #33101f;
+  --sidebar-accent: #6e1c45;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #322d80;
+  --sidebar-border: #6e1c45;
   --sidebar-ring: #ffb703;
+  --brand: #660033;
+  --heading: #660033;
 }
 
-/* Ash and black. The accents stay, so the site is still recognisable. */
+/* Ash and black. Burgundy is too dark to read on black, so buttons use a
+   lighter burgundy and text and icons use --brand, lighter still. */
 .dark {
   --background: #151515;
   --foreground: #f2f2f0;
@@ -107,8 +111,8 @@
   --card-foreground: #f2f2f0;
   --popover: #1f1f1f;
   --popover-foreground: #f2f2f0;
-  --primary: #ff6baf;
-  --primary-foreground: #171717;
+  --primary: #9c2359;
+  --primary-foreground: #ffffff;
   --secondary: #3a3a3a;
   --secondary-foreground: #f2f2f0;
   --muted: #2b2b2b;
@@ -126,7 +130,7 @@
   --tag-foreground: #1a1a1a;
   --success: #5fd3a4;
   --success-soft: #1b3a2e;
-  --chart-1: #e0458f;
+  --chart-1: #c9447c;
   --chart-2: #3f8fd9;
   --chart-3: #ffb703;
   --chart-4: #5fd3a4;
@@ -134,6 +138,8 @@
   --sidebar: #0b0b0b;
   --sidebar-border: #2b2b2b;
   --sidebar-accent: #2b2b2b;
+  --brand: #ec8fb4;
+  --heading: var(--foreground);
 }
 
 @layer base {
@@ -151,6 +157,16 @@
   h2,
   h3 {
     @apply font-heading text-balance;
+  }
+  h1,
+  h2 {
+    color: var(--heading);
+  }
+  /* On coloured panels, headings take the colour of the panel's text. */
+  .bg-hero,
+  .bg-ink,
+  .on-ink {
+    --heading: currentColor;
   }
   ::selection {
     background: var(--tag);

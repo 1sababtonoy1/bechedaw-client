@@ -13,7 +13,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
           gap: 16,
           padding: 24,
           fontFamily: "system-ui, sans-serif",
-          color: "#1e1a5f",
+          color: "#33101f",
         }}
       >
         <title>Bechedaw did not load</title>
@@ -28,7 +28,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
             padding: "12px 24px",
             border: 0,
             borderRadius: 10,
-            background: "#d1006b",
+            background: "#660033",
             color: "#fff",
             font: "inherit",
             fontWeight: 600,

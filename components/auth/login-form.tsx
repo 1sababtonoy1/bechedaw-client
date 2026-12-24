@@ -98,7 +98,7 @@ export function LoginForm({
           New to Bechedaw?{" "}
           <Link
             href={registerHref}
-            className="font-semibold text-primary underline-offset-4 hover:underline"
+            className="font-semibold text-brand underline-offset-4 hover:underline"
           >
             Create an account
           </Link>

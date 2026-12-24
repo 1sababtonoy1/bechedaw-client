@@ -49,7 +49,7 @@ export function ListingGallery({
                 className={cn(
                   "relative block aspect-4/3 w-full overflow-hidden rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   imageIndex === index
-                    ? "ring-2 ring-primary"
+                    ? "ring-2 ring-brand"
                     : "opacity-70 hover:opacity-100"
                 )}
               >

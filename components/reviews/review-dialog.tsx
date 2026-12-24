@@ -79,7 +79,7 @@ function ReviewForm({ order, onClose }: { order: Order; onClose: () => void }) {
                 aria-hidden
                 className={cn(
                   "size-8 transition-transform hover:scale-110",
-                  value <= rating ? "fill-primary text-primary" : "text-input"
+                  value <= rating ? "fill-brand text-brand" : "text-input"
                 )}
               />
             </label>

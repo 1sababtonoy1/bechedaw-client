@@ -49,7 +49,7 @@ export default function ContactPage() {
             <p>
               <a
                 href={`mailto:${contactEmail}`}
-                className="font-semibold text-primary underline-offset-4 hover:underline"
+                className="font-semibold text-brand underline-offset-4 hover:underline"
               >
                 {contactEmail}
               </a>

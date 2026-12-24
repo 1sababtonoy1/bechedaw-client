@@ -8,8 +8,8 @@ export async function downloadReceipt(order: Order) {
   const pdf = new jsPDF({ unit: "mm", format: "a5" })
   const width = pdf.internal.pageSize.getWidth()
   const margin = 14
-  const ink = "#1e1a5f"
-  const muted = "#5a5786"
+  const ink = "#4a0025"
+  const muted = "#6e4d5b"
   const amount = `BDT ${order.amount.toLocaleString("en-IN")}`
 
   pdf.setFillColor(ink).rect(0, 0, width, 26, "F")
@@ -41,7 +41,7 @@ export async function downloadReceipt(order: Order) {
   row("Seller", order.seller?.businessName || order.seller?.name || "")
 
   y += 3
-  pdf.setDrawColor("#d9dcf0").line(margin, y, width - margin, y)
+  pdf.setDrawColor("#ead9e1").line(margin, y, width - margin, y)
   y += 8
   pdf.setFont("helvetica", "bold").setFontSize(11).setTextColor(ink)
   const title = pdf.splitTextToSize(

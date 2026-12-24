@@ -43,7 +43,7 @@ export function Navbar() {
                 {current && (
                   <motion.span
                     layoutId="nav-current"
-                    className="absolute inset-x-3 bottom-0 h-1 rounded-t-sm bg-primary"
+                    className="absolute inset-x-3 bottom-0 h-1 rounded-t-sm bg-brand"
                     transition={{ type: "spring", stiffness: 500, damping: 40 }}
                   />
                 )}

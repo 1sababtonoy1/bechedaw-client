@@ -51,7 +51,7 @@ export function WhyChoose() {
           <li key={title} className="flex gap-5 py-6">
             <Icon
               aria-hidden
-              className="size-8 shrink-0 text-primary"
+              className="size-8 shrink-0 text-brand"
               strokeWidth={1.75}
             />
             <div>

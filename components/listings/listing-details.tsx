@@ -78,7 +78,7 @@ function BuyBox({ listing }: { listing: Listing }) {
             continue from{" "}
             <Link
               href={`/checkout/${listing._id}`}
-              className="font-semibold text-primary underline underline-offset-4"
+              className="font-semibold text-brand underline underline-offset-4"
             >
               your checkout
             </Link>
