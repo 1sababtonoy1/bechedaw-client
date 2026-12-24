@@ -1,10 +1,13 @@
+import { BuyerOverview } from "@/components/account/buyer-overview"
+import { PageTitle } from "@/components/dashboard/page-title"
 import { requireArea } from "@/lib/session"
 
 export default async function UserDashboardPage() {
   const user = await requireArea("user", "/dashboard/user")
   return (
-    <h1 className="text-3xl font-extrabold font-stretch-115%">
-      Hello, {user.name}
-    </h1>
+    <>
+      <PageTitle title={`Hello, ${user.name}`} />
+      <BuyerOverview />
+    </>
   )
 }
