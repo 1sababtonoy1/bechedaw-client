@@ -1,9 +1,12 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageTitle } from "@/components/dashboard/page-title"
 import { PaymentsTable } from "@/components/orders/payments-table"
 import { buttonVariants } from "@/components/ui/button"
 import { requireApprovedSeller } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Payments" }
 
 export default async function SellerPaymentsPage({
   searchParams,

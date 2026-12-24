@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageTitle } from "@/components/dashboard/page-title"
@@ -6,6 +7,8 @@ import { SellerStatus } from "@/components/seller/seller-status"
 import { buttonVariants } from "@/components/ui/button"
 import { isApprovedSeller } from "@/lib/roles"
 import { requireArea } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Overview" }
 
 export default async function SellerDashboardPage() {
   const user = await requireArea("seller", "/dashboard/seller")

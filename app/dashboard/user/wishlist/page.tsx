@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import { Wishlist } from "@/components/account/wishlist"
 import { PageTitle } from "@/components/dashboard/page-title"
 import { requireArea } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Wishlist" }
 
 export default async function WishlistPage() {
   await requireArea("user", "/dashboard/user/wishlist")

@@ -1,5 +1,8 @@
+import type { Metadata } from "next"
 import { AccountDetails } from "@/components/admin/account-details"
 import { requireArea } from "@/lib/session"
+
+export const metadata: Metadata = { title: "User" }
 
 export default async function Page({
   params,

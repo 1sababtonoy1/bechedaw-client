@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import { PageTitle } from "@/components/dashboard/page-title"
 import { SellerStatus } from "@/components/seller/seller-status"
 import { requireArea } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Become a seller" }
 
 // Approved sellers never get here: requireArea sends them to their dashboard.
 export default async function BecomeSellerPage() {

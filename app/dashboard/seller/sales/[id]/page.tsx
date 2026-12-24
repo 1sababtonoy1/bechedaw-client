@@ -1,5 +1,8 @@
+import type { Metadata } from "next"
 import { OrderDetails } from "@/components/orders/order-details"
 import { requireApprovedSeller } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Order" }
 
 export default async function Page({
   params,

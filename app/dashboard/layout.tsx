@@ -4,7 +4,6 @@ import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 import { getSession } from "@/lib/session"
 
 export const metadata: Metadata = {
-  title: "Dashboard",
   robots: { index: false },
 }
 

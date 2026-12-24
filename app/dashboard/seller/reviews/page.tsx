@@ -1,9 +1,12 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { PageTitle } from "@/components/dashboard/page-title"
 import { ReviewList } from "@/components/reviews/review-list"
 import { buttonVariants } from "@/components/ui/button"
 import { requireApprovedSeller } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Reviews" }
 
 export default async function SellerReviewsPage({
   searchParams,

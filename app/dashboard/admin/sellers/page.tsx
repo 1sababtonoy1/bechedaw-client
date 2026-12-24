@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { AccountsTable } from "@/components/admin/accounts-table"
@@ -5,6 +6,8 @@ import { Applications } from "@/components/admin/applications"
 import { PageTitle } from "@/components/dashboard/page-title"
 import { buttonVariants } from "@/components/ui/button"
 import { requireArea } from "@/lib/session"
+
+export const metadata: Metadata = { title: "Sellers" }
 
 export default async function Page({
   searchParams,
