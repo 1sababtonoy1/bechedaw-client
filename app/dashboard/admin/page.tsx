@@ -1,10 +1,13 @@
+import { AdminOverview } from "@/components/admin/admin-overview"
+import { PageTitle } from "@/components/dashboard/page-title"
 import { requireArea } from "@/lib/session"
 
-export default async function AdminDashboardPage() {
+export default async function Page() {
   await requireArea("admin", "/dashboard/admin")
   return (
-    <h1 className="text-3xl font-extrabold font-stretch-115%">
-      Admin dashboard
-    </h1>
+    <>
+      <PageTitle title="Overview" />
+      <AdminOverview />
+    </>
   )
 }

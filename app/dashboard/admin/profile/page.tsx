@@ -1,0 +1,13 @@
+import { Profile } from "@/components/account/profile-form"
+import { PageTitle } from "@/components/dashboard/page-title"
+import { requireArea } from "@/lib/session"
+
+export default async function Page() {
+  await requireArea("admin", "/dashboard/admin/profile")
+  return (
+    <>
+      <PageTitle title="Profile" />
+      <Profile />
+    </>
+  )
+}
