@@ -116,7 +116,7 @@ export function DataTable<T>({
                   <TableHead
                     key={header}
                     className={cn(
-                      "px-4 font-semibold",
+                      "px-3 font-semibold first:pl-4 last:pr-4",
                       align === "right" && "text-right"
                     )}
                   >
@@ -136,9 +136,9 @@ export function DataTable<T>({
                     <TableCell
                       key={header}
                       className={cn(
-                        "px-4 py-3",
+                        "px-3 py-3 first:pl-4 last:pr-4",
                         align === "right" && "text-right tabular-nums",
-                        isTitle && "max-w-80 min-w-56 whitespace-normal"
+                        isTitle && "max-w-80 min-w-44 whitespace-normal"
                       )}
                     >
                       {cell(row)}
