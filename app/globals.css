@@ -99,39 +99,41 @@
   --sidebar-ring: #ffb703;
 }
 
+/* Ash and black. The accents stay, so the site is still recognisable. */
 .dark {
-  --background: #14113d;
-  --foreground: #f3f2ff;
-  --card: #1d1950;
-  --card-foreground: #f3f2ff;
-  --popover: #1d1950;
-  --popover-foreground: #f3f2ff;
+  --background: #151515;
+  --foreground: #f2f2f0;
+  --card: #1f1f1f;
+  --card-foreground: #f2f2f0;
+  --popover: #1f1f1f;
+  --popover-foreground: #f2f2f0;
   --primary: #ff6baf;
-  --primary-foreground: #14113d;
-  --secondary: #322d80;
-  --secondary-foreground: #f3f2ff;
-  --muted: #262163;
-  --muted-foreground: #b9b5e6;
-  --accent: #262163;
-  --accent-foreground: #f3f2ff;
+  --primary-foreground: #171717;
+  --secondary: #3a3a3a;
+  --secondary-foreground: #f2f2f0;
+  --muted: #2b2b2b;
+  --muted-foreground: #b4b4b0;
+  --accent: #2b2b2b;
+  --accent-foreground: #f2f2f0;
   --destructive: #ff9a92;
-  --border: #37327a;
-  --input: #6e69b5;
-  --ring: #a5a0ff;
+  --border: #383838;
+  --input: #7c7c78;
+  --ring: #d6d6d2;
   --hero: #8f0050;
-  --ink: #0d0b2b;
+  --ink: #0b0b0b;
   --ink-foreground: #ffffff;
-  --ink-muted: #c3c0ee;
+  --ink-muted: #b4b4b0;
+  --tag-foreground: #1a1a1a;
   --success: #5fd3a4;
-  --success-soft: #17443f;
+  --success-soft: #1b3a2e;
   --chart-1: #e0458f;
-  --chart-2: #7b74f0;
+  --chart-2: #3f8fd9;
   --chart-3: #ffb703;
   --chart-4: #5fd3a4;
-  --chart-5: #8f8bc9;
-  --sidebar: #0d0b2b;
-  --sidebar-border: #262163;
-  --sidebar-accent: #262163;
+  --chart-5: #9a9a96;
+  --sidebar: #0b0b0b;
+  --sidebar-border: #2b2b2b;
+  --sidebar-accent: #2b2b2b;
 }
 
 @layer base {
