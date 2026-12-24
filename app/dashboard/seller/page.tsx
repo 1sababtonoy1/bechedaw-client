@@ -1,5 +1,9 @@
+import Link from "next/link"
+
+import { PageTitle } from "@/components/dashboard/page-title"
+import { SellerOverview } from "@/components/seller/seller-overview"
 import { SellerStatus } from "@/components/seller/seller-status"
-import { PageHeader } from "@/components/shared/page-header"
+import { buttonVariants } from "@/components/ui/button"
 import { isApprovedSeller } from "@/lib/roles"
 import { requireArea } from "@/lib/session"
 
@@ -8,14 +12,22 @@ export default async function SellerDashboardPage() {
   if (!isApprovedSeller(user)) {
     return (
       <>
-        <PageHeader title="Seller account" />
+        <PageTitle title="Seller account" />
         <SellerStatus />
       </>
     )
   }
   return (
-    <h1 className="text-3xl font-extrabold font-stretch-115%">
-      Seller dashboard
-    </h1>
+    <>
+      <PageTitle title={`Hello, ${user.name}`}>
+        <Link
+          href="/dashboard/seller/listings/create"
+          className={buttonVariants()}
+        >
+          Create listing
+        </Link>
+      </PageTitle>
+      <SellerOverview />
+    </>
   )
 }
