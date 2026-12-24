@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server"
 import { getSessionCookie } from "better-auth/cookies"
 
 // A quick check that sends visitors to log in and brings them back after. It
-// only looks for the cookie; requireArea() in each page does the real check.
+// only looks for the cookie; requireArea() and requireBuyer() do the real check in each page.
 export function proxy(request: NextRequest) {
   if (getSessionCookie(request)) return NextResponse.next()
 
@@ -12,4 +12,6 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(login)
 }
 
-export const config = { matcher: ["/dashboard/:path*"] }
+export const config = {
+  matcher: ["/dashboard/:path*", "/checkout/:path*", "/payment/:path*"],
+}

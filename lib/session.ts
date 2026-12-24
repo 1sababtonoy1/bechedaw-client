@@ -38,3 +38,11 @@ export async function requireApprovedSeller(path: string) {
   if (!isApprovedSeller(user)) redirect("/dashboard/seller")
   return user
 }
+
+// Checkout and payment pages. Admin accounts cannot buy.
+export async function requireBuyer(path: string) {
+  const session = await getSession()
+  if (!session) redirect(`/login?next=${encodeURIComponent(path)}`)
+  if (session.user.role === "admin") redirect("/unauthorized")
+  return session.user
+}
