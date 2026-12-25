@@ -1,7 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { LogOutIcon } from "lucide-react"
+import {
+  LayoutDashboardIcon,
+  LogOutIcon,
+  ShoppingBagIcon,
+  TagsIcon,
+  UserRoundIcon,
+  type LucideIcon,
+} from "lucide-react"
 
 import { useSignOut } from "@/components/layout/use-sign-out"
 import { UserAvatar } from "@/components/shared/user-avatar"
@@ -18,8 +25,19 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { useSession } from "@/lib/auth-client"
 import { initials } from "@/lib/format"
-import { accountLinks } from "@/lib/roles"
+import { accountLinks, roleNames } from "@/lib/roles"
 import { cn } from "@/lib/utils"
+
+// The same icons as in the dashboard sidebar.
+const icons: Record<string, LucideIcon> = {
+  Dashboard: LayoutDashboardIcon,
+  "My listings": TagsIcon,
+  "My orders": ShoppingBagIcon,
+  "Profile settings": UserRoundIcon,
+}
+
+const itemStyle =
+  "cursor-pointer gap-3 rounded-lg px-3 py-2.5 text-base font-medium [&_svg]:size-5"
 
 export function AccountMenu() {
   const { data: session, isPending } = useSession()
@@ -53,36 +71,59 @@ export function AccountMenu() {
       >
         <UserAvatar name={user.name} image={user.image} size="lg" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="w-72 max-w-[calc(100vw-2rem)] rounded-xl p-0 shadow-xl"
+      >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>
-            <span className="block truncate text-base font-semibold text-foreground">
-              {user.name}
-            </span>
-            <span className="block truncate text-sm font-normal">
-              {user.email}
+          <DropdownMenuLabel className="flex items-center gap-3 bg-hero p-4 text-white">
+            <UserAvatar
+              name={user.name}
+              image={user.image}
+              className="size-12 *:data-[slot=avatar-fallback]:bg-white/15 *:data-[slot=avatar-fallback]:text-base *:data-[slot=avatar-fallback]:text-white"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-2">
+                <span className="truncate text-base leading-snug font-bold">
+                  {user.name}
+                </span>
+                <span className="shrink-0 rounded-md bg-white/15 px-1.5 py-0.5 text-xs font-semibold">
+                  {roleNames[user.role ?? "user"]}
+                </span>
+              </span>
+              <span className="block truncate text-sm font-normal text-white/80">
+                {user.email}
+              </span>
             </span>
           </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          {accountLinks(user).map(({ label, href }) => (
-            <DropdownMenuItem
-              key={href}
-              render={<Link href={href} />}
-              className="py-2"
-            >
-              {label}
-            </DropdownMenuItem>
-          ))}
+          <div className="p-1.5">
+            {accountLinks(user).map(({ label, href }) => {
+              const Icon = icons[label]
+              return (
+                <DropdownMenuItem
+                  key={href}
+                  render={<Link href={href} />}
+                  className={itemStyle}
+                >
+                  {Icon && <Icon className="text-brand" strokeWidth={1.75} />}
+                  {label}
+                </DropdownMenuItem>
+              )
+            })}
+          </div>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={signOut}
-          disabled={isSigningOut}
-          className="py-2"
-        >
-          <LogOutIcon />
-          Log out
-        </DropdownMenuItem>
+        <DropdownMenuSeparator className="mx-0 my-0" />
+        <div className="p-1.5">
+          <DropdownMenuItem
+            onClick={signOut}
+            disabled={isSigningOut}
+            className={itemStyle}
+          >
+            <LogOutIcon className="text-muted-foreground" strokeWidth={1.75} />
+            Log out
+          </DropdownMenuItem>
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   )
