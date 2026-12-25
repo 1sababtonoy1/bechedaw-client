@@ -3,7 +3,7 @@ import Link from "next/link"
 
 import { PageTitle } from "@/components/dashboard/page-title"
 import { SellerOverview } from "@/components/seller/seller-overview"
-import { SellerStatus } from "@/components/seller/seller-status"
+import { SellerStatusPage } from "@/components/seller/seller-status"
 import { buttonVariants } from "@/components/ui/button"
 import { isApprovedSeller } from "@/lib/roles"
 import { requireArea } from "@/lib/session"
@@ -16,7 +16,7 @@ export default async function SellerDashboardPage() {
     return (
       <>
         <PageTitle title="Seller account" />
-        <SellerStatus />
+        <SellerStatusPage />
       </>
     )
   }

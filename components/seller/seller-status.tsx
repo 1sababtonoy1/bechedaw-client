@@ -7,6 +7,7 @@ import { useForm, type Resolver } from "react-hook-form"
 import { toast } from "sonner"
 
 import { BusinessFields } from "@/components/seller/business-fields"
+import { SellingSteps } from "@/components/seller/selling-steps"
 import { SubmitButton } from "@/components/shared/submit-button"
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
@@ -18,6 +19,7 @@ import {
   getMyApplication,
   sendApplication,
 } from "@/lib/seller-application"
+import { cn } from "@/lib/utils"
 import { businessSchema, type BusinessValues } from "@/lib/validation/auth"
 
 function ApplicationForm({
@@ -46,11 +48,7 @@ function ApplicationForm({
   })
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit((values) => mutate(values))}
-      className="max-w-xl"
-    >
+    <form noValidate onSubmit={handleSubmit((values) => mutate(values))}>
       <FieldGroup>
         <BusinessFields
           register={register}
@@ -65,6 +63,18 @@ function ApplicationForm({
   )
 }
 
+const card = "rounded-xl border bg-card p-5 sm:p-7"
+
+// The dashboard version: the steps fill the space beside the application.
+export function SellerStatusPage() {
+  return (
+    <div className="grid items-start gap-5 xl:grid-cols-[1.7fr_1fr]">
+      <SellerStatus />
+      <SellingSteps />
+    </div>
+  )
+}
+
 // The seller application of the current user: its status, or the form to send
 // one. Used by new sellers and by buyers who want to sell.
 export function SellerStatus() {
@@ -75,17 +85,16 @@ export function SellerStatus() {
 
   if (isPending) {
     return (
-      <div role="status" aria-label="Loading" className="space-y-4">
-        <Skeleton className="h-10 w-72" />
-        <Skeleton className="h-24 max-w-xl" />
+      <div role="status" aria-label="Loading">
+        <Skeleton className="h-96 rounded-xl" />
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="space-y-4">
-        <h2 className="text-3xl font-extrabold">
+      <div className={cn(card, "space-y-4")}>
+        <h2 className="text-2xl font-extrabold">
           Your application could not be loaded
         </h2>
         <p className="text-muted-foreground">{errorMessage(error)}</p>
@@ -96,17 +105,17 @@ export function SellerStatus() {
 
   if (data?.status === "pending") {
     return (
-      <div className="space-y-6">
+      <div className={cn(card, "space-y-6")}>
         <div className="space-y-2">
-          <h2 className="text-3xl font-extrabold font-stretch-115%">
+          <h2 className="text-2xl leading-tight font-extrabold font-stretch-115%">
             Your application is under review
           </h2>
-          <p className="max-w-prose text-lg text-muted-foreground">
+          <p className="max-w-prose text-muted-foreground">
             An admin is checking your details. Once you are approved, this page
             becomes your seller dashboard. You can shop in the meantime.
           </p>
         </div>
-        <dl className="max-w-xl space-y-4 rounded-xl border p-5 *:grid *:gap-0.5 sm:*:grid-cols-[9rem_1fr] [&_dt]:text-muted-foreground">
+        <dl className="space-y-4 border-t pt-6 *:grid *:gap-0.5 sm:*:grid-cols-[9rem_1fr] [&_dt]:text-muted-foreground">
           <div>
             <dt>Status</dt>
             <dd className="flex items-center gap-2 font-semibold">
@@ -132,20 +141,20 @@ export function SellerStatus() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h2 className="text-3xl font-extrabold font-stretch-115%">
+    <div className={cn(card, "space-y-6")}>
+      <div className="space-y-3">
+        <h2 className="text-2xl leading-tight font-extrabold font-stretch-115%">
           {data
             ? "Your application was not approved"
             : "Send your seller application"}
         </h2>
         {data?.rejectionReason && (
-          <p className="flex max-w-xl items-start gap-2 rounded-lg bg-destructive/10 p-3 text-destructive">
+          <p className="flex items-start gap-2 rounded-lg bg-destructive/10 p-3 text-destructive">
             <FileWarningIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
             {data.rejectionReason}
           </p>
         )}
-        <p className="max-w-prose text-lg text-muted-foreground">
+        <p className="max-w-prose text-muted-foreground">
           {data
             ? "Correct the details below and send it again."
             : "Tell us about your business. An admin reviews it before you can list items."}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { PageTitle } from "@/components/dashboard/page-title"
-import { SellerStatus } from "@/components/seller/seller-status"
+import { SellerStatusPage } from "@/components/seller/seller-status"
 import { requireArea } from "@/lib/session"
 
 export const metadata: Metadata = { title: "Become a seller" }
@@ -11,7 +11,7 @@ export default async function BecomeSellerPage() {
   return (
     <>
       <PageTitle title="Become a seller" />
-      <SellerStatus />
+      <SellerStatusPage />
     </>
   )
 }

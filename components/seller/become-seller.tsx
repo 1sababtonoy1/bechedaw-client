@@ -10,7 +10,7 @@ import { isApprovedSeller } from "@/lib/roles"
 
 export function BecomeSeller() {
   const { data: session, isPending } = useSession()
-  if (isPending) return <Skeleton className="h-64 max-w-xl rounded-xl" />
+  if (isPending) return <Skeleton className="h-96 rounded-xl" />
 
   if (!session) {
     return (
