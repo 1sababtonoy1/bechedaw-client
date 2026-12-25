@@ -9,7 +9,6 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { Panel } from "@/components/dashboard/panel"
 import { FormField } from "@/components/shared/form-field"
 import { LoadError } from "@/components/shared/load-error"
 import { SubmitButton } from "@/components/shared/submit-button"
@@ -24,7 +23,7 @@ import { accountKey, useAccount } from "@/hooks/use-account"
 import { api, errorMessage, uploadImage } from "@/lib/api"
 import { useSession } from "@/lib/auth-client"
 import { formatDate } from "@/lib/format"
-import { isApprovedSeller } from "@/lib/roles"
+import { isApprovedSeller, roleNames } from "@/lib/roles"
 import type { Account } from "@/lib/types"
 import { businessSchema, imageFile } from "@/lib/validation/auth"
 import { phoneSchema } from "@/lib/validation/checkout"
@@ -82,35 +81,73 @@ function PhotoPicker({ account }: { account: Account }) {
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="space-y-1.5">
+      <Button
+        variant="secondary"
+        disabled={isUploading}
+        onClick={() => input.current?.click()}
+      >
+        {isUploading ? <Spinner /> : <CameraIcon />}
+        {account.profileImage ? "Change photo" : "Add photo"}
+      </Button>
+      <p className="text-sm text-ink-muted">JPG, PNG or WebP, up to 4 MB</p>
+      <input
+        ref={input}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        aria-label="Profile photo"
+        tabIndex={-1}
+        className="sr-only"
+        onChange={(event) => handleFile(event.target.files?.[0])}
+      />
+    </div>
+  )
+}
+
+function ProfileHeader({ account }: { account: Account }) {
+  return (
+    <section
+      aria-label="Your account"
+      className="on-ink flex flex-wrap items-center gap-x-6 gap-y-5 rounded-xl bg-ink p-5 text-ink-foreground sm:p-7 dark:border"
+    >
       <UserAvatar
         name={account.name}
         image={account.profileImage}
-        className="size-20 text-2xl"
+        className="size-20 *:data-[slot=avatar-fallback]:text-2xl sm:size-24 sm:*:data-[slot=avatar-fallback]:text-3xl"
       />
-      <div className="space-y-1.5">
-        <Button
-          variant="outline"
-          disabled={isUploading}
-          onClick={() => input.current?.click()}
-        >
-          {isUploading ? <Spinner /> : <CameraIcon />}
-          {account.profileImage ? "Change photo" : "Add photo"}
-        </Button>
-        <p className="text-sm text-muted-foreground">
-          JPG, PNG or WebP, up to 4 MB
+      <div className="min-w-0 flex-1 basis-40">
+        <h2 className="text-2xl leading-tight font-extrabold wrap-break-word font-stretch-115%">
+          {account.name}
+        </h2>
+        <p className="text-ink-muted">
+          {roleNames[account.role]}, member since{" "}
+          {formatDate(account.createdAt)}
         </p>
-        <input
-          ref={input}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          aria-label="Profile photo"
-          tabIndex={-1}
-          className="sr-only"
-          onChange={(event) => handleFile(event.target.files?.[0])}
-        />
       </div>
-    </div>
+      <PhotoPicker account={account} />
+    </section>
+  )
+}
+
+// What the fields are for on the left, the fields on the right. This fills the
+// page with one section as well as with two.
+function SettingsSection({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="grid gap-x-10 gap-y-5 rounded-xl border bg-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
+      <div className="space-y-1">
+        <h2 className="text-lg leading-snug font-bold">{title}</h2>
+        <p className="max-w-prose text-muted-foreground">{description}</p>
+      </div>
+      {children}
+    </section>
   )
 }
 
@@ -138,47 +175,60 @@ function PersonalForm({ account }: { account: Account }) {
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)}>
       <FieldGroup>
-        <FormField id="name" label="Full name" error={errors.name?.message}>
-          {(field) => (
-            <Input autoComplete="name" {...field} {...register("name")} />
-          )}
-        </FormField>
-        <FormField
-          id="email"
-          label="Email"
-          hint="You log in with this address. It cannot be changed here."
-        >
-          {(field) => <Input {...field} value={account.email} disabled />}
-        </FormField>
-        <FormField
-          id="phone"
-          label="Mobile number"
-          error={errors.phone?.message}
-        >
-          {(field) => (
-            <Input
-              type="tel"
-              autoComplete="tel"
-              placeholder="01712345678"
-              {...field}
-              {...register("phone")}
-            />
-          )}
-        </FormField>
-        <FormField
-          id="address"
-          label="Address"
-          hint="Filled in for you at checkout."
-          error={errors.address?.message}
-        >
-          {(field) => (
-            <Input
-              autoComplete="street-address"
-              {...field}
-              {...register("address")}
-            />
-          )}
-        </FormField>
+        <div className="grid items-start gap-5 sm:grid-cols-2">
+          <FormField id="name" label="Full name" error={errors.name?.message}>
+            {(field) => (
+              <Input autoComplete="name" {...field} {...register("name")} />
+            )}
+          </FormField>
+          <FormField
+            id="phone"
+            label="Mobile number"
+            error={errors.phone?.message}
+          >
+            {(field) => (
+              <Input
+                type="tel"
+                autoComplete="tel"
+                placeholder="01712345678"
+                {...field}
+                {...register("phone")}
+              />
+            )}
+          </FormField>
+          <FormField
+            id="email"
+            label="Email"
+            hint="You log in with this address. It cannot be changed here."
+          >
+            {(field) => (
+              <Input
+                {...field}
+                value={account.email}
+                readOnly
+                className="bg-muted dark:bg-transparent"
+              />
+            )}
+          </FormField>
+          <FormField
+            id="address"
+            label="Address"
+            hint={
+              account.role === "admin"
+                ? undefined
+                : "Filled in for you at checkout."
+            }
+            error={errors.address?.message}
+          >
+            {(field) => (
+              <Input
+                autoComplete="street-address"
+                {...field}
+                {...register("address")}
+              />
+            )}
+          </FormField>
+        </div>
         <SubmitButton
           isPending={isSubmitting}
           disabled={!isDirty}
@@ -256,30 +306,28 @@ export function Profile() {
   }
   if (!account) {
     return (
-      <div
-        role="status"
-        aria-label="Loading profile"
-        className="grid gap-5 xl:grid-cols-2"
-      >
-        <Skeleton className="h-96 rounded-xl" />
+      <div role="status" aria-label="Loading profile" className="space-y-5">
+        <Skeleton className="h-36 rounded-xl" />
+        <Skeleton className="h-72 rounded-xl" />
       </div>
     )
   }
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-2">
-      <Panel
+    <div className="space-y-5">
+      <ProfileHeader account={account} />
+      <SettingsSection
         title="Personal details"
-        description={`Member since ${formatDate(account.createdAt)}`}
+        description="Your name and how to reach you."
       >
-        <div className="space-y-6">
-          <PhotoPicker account={account} />
-          <PersonalForm account={account} />
-        </div>
-      </Panel>
+        <PersonalForm account={account} />
+      </SettingsSection>
       {isApprovedSeller(account) && (
-        <Panel title="Business details">
+        <SettingsSection
+          title="Business details"
+          description="The shop name buyers see, and what you sell."
+        >
           <ShopForm account={account} />
-        </Panel>
+        </SettingsSection>
       )}
     </div>
   )

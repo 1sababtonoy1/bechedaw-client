@@ -23,17 +23,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { useSession } from "@/lib/auth-client"
+import { roleNames } from "@/lib/roles"
 
 type User = {
   name: string
   role?: string | null
   sellerStatus?: string | null
-}
-
-const roleNames: Record<string, string> = {
-  admin: "Admin",
-  seller: "Seller",
-  user: "Buyer",
 }
 
 function Navigation({

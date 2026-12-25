@@ -56,3 +56,9 @@ export function accountLinks(account: Account) {
 // Only paths on this site. "//evil.example" and "/\evil.example" are not.
 export const safePath = (path: string | null | undefined) =>
   path && /^\/(?![/\\])/.test(path) ? path : null
+
+export const roleNames: Record<string, string> = {
+  admin: "Admin",
+  seller: "Seller",
+  user: "Buyer",
+}
