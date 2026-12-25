@@ -77,26 +77,27 @@ export function AccountMenu() {
         className="w-72 max-w-[calc(100vw-2rem)] rounded-xl p-0 shadow-xl"
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel className="flex items-center gap-3 bg-hero p-4 text-white">
+          <DropdownMenuLabel className="flex items-center gap-3 p-4 text-foreground">
             <UserAvatar
               name={user.name}
               image={user.image}
-              className="size-12 *:data-[slot=avatar-fallback]:bg-white/15 *:data-[slot=avatar-fallback]:text-base *:data-[slot=avatar-fallback]:text-white"
+              className="size-12 *:data-[slot=avatar-fallback]:text-base"
             />
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2">
                 <span className="truncate text-base leading-snug font-bold">
                   {user.name}
                 </span>
-                <span className="shrink-0 rounded-md bg-white/15 px-1.5 py-0.5 text-xs font-semibold">
+                <span className="shrink-0 rounded-md bg-secondary px-1.5 py-0.5 text-xs font-semibold text-secondary-foreground">
                   {roleNames[user.role ?? "user"]}
                 </span>
               </span>
-              <span className="block truncate text-sm font-normal text-white/80">
+              <span className="block truncate text-sm font-normal text-muted-foreground">
                 {user.email}
               </span>
             </span>
           </DropdownMenuLabel>
+          <DropdownMenuSeparator className="mx-0 my-0" />
           <div className="p-1.5">
             {accountLinks(user).map(({ label, href }) => {
               const Icon = icons[label]
