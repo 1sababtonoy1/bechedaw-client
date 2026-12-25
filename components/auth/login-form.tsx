@@ -56,7 +56,9 @@ export function LoginForm({
     : "/register"
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    // "post" keeps the password out of the address if someone submits before
+    // the JavaScript has loaded.
+    <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
         {(errors.root || notice) && (
           <FieldError className="rounded-lg bg-destructive/10 px-3 py-2.5">
