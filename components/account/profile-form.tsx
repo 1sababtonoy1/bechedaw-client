@@ -41,6 +41,9 @@ const shopSchema = businessSchema.omit({ document: true })
 type Personal = z.infer<typeof personalSchema>
 type Shop = z.infer<typeof shopSchema>
 
+// The button always answers a click. A disabled one looked broken.
+const nothingToSave = "Nothing to save yet. Change a field first."
+
 // The name and photo also live in the session, which the header reads.
 function useSaveAccount() {
   const router = useRouter()
@@ -164,6 +167,10 @@ function PersonalForm({ account }: { account: Account }) {
   const { errors, isSubmitting, isDirty } = formState
 
   async function onSubmit(values: Personal) {
+    if (!isDirty) {
+      toast.info(nothingToSave)
+      return
+    }
     try {
       await save("/users/me", values)
       reset(values)
@@ -229,11 +236,7 @@ function PersonalForm({ account }: { account: Account }) {
             )}
           </FormField>
         </div>
-        <SubmitButton
-          isPending={isSubmitting}
-          disabled={!isDirty}
-          className="self-start"
-        >
+        <SubmitButton isPending={isSubmitting} className="self-start">
           Save changes
         </SubmitButton>
       </FieldGroup>
@@ -253,6 +256,10 @@ function ShopForm({ account }: { account: Account }) {
   const { errors, isSubmitting, isDirty } = formState
 
   async function onSubmit(values: Shop) {
+    if (!isDirty) {
+      toast.info(nothingToSave)
+      return
+    }
     try {
       await save("/users/me/business", values)
       reset(values)
@@ -281,11 +288,7 @@ function ShopForm({ account }: { account: Account }) {
             <Textarea {...field} {...register("businessDescription")} />
           )}
         </FormField>
-        <SubmitButton
-          isPending={isSubmitting}
-          disabled={!isDirty}
-          className="self-start"
-        >
+        <SubmitButton isPending={isSubmitting} className="self-start">
           Save changes
         </SubmitButton>
       </FieldGroup>
