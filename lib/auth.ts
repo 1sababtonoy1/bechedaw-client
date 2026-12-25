@@ -1,11 +1,10 @@
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { jwt } from "better-auth/plugins"
-import { MongoClient, ObjectId } from "mongodb"
+import { ObjectId } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
-const client = new MongoClient(process.env.BETTER_AUTH_DB_URI as string)
-const db = client.db("bechedawdb")
+import { client, db } from "@/lib/db"
 
 const badRequest = (message: string) => new APIError("BAD_REQUEST", { message })
 

@@ -3,14 +3,20 @@ import "server-only"
 import { cache } from "react"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
+import { getSessionCookie } from "better-auth/cookies"
 
 import { auth } from "@/lib/auth"
+import { connectToDatabase } from "@/lib/db"
 import { canOpen, isApprovedSeller, type Area } from "@/lib/roles"
 
 // Reads the session from the database, once per request.
-export const getSession = cache(async () =>
-  auth.api.getSession({ headers: await headers() })
-)
+export const getSession = cache(async () => {
+  const requestHeaders = await headers()
+  // Visitors without a login cookie need no database.
+  if (!getSessionCookie(requestHeaders)) return null
+  await connectToDatabase()
+  return auth.api.getSession({ headers: requestHeaders })
+})
 
 // Call this at the top of every dashboard page. Layouts do not run again on
 // client navigation, so a check there would not be enough.
