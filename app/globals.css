@@ -168,6 +168,11 @@
   .on-ink {
     --heading: currentColor;
   }
+  /* Burgundy cannot be seen on these dark panels, so the logo uses the lighter
+     brand colour of the dark theme. Never the yellow of the price tags. */
+  .on-ink {
+    --brand: #ec8fb4;
+  }
   ::selection {
     background: var(--tag);
     color: var(--tag-foreground);

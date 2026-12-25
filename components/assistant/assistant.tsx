@@ -199,7 +199,7 @@ export function Assistant() {
             className="fixed inset-0 z-50 flex flex-col bg-background sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(40rem,calc(100svh-3rem))] sm:w-104 sm:overflow-hidden sm:rounded-xl sm:border sm:shadow-xl"
           >
             <header className="on-ink flex items-center gap-3 bg-ink px-4 py-3 text-ink-foreground">
-              <LogoMark className="h-7 text-tag" />
+              <LogoMark className="h-7 text-brand" />
               <h2 className="mr-auto text-lg font-bold">Bechedaw Assistant</h2>
               {messages.length > 0 && (
                 <Button
